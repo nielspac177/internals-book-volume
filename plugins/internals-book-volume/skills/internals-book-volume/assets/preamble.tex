@@ -1,0 +1,189 @@
+% =====================================================================
+%  {{SERIESLABEL}} — shared design system (preamble)
+%  A line-by-line, beginner-friendly tour of a real neuroimaging codebase.
+%  Build:  pdflatex main && pdflatex main   (twice, for the ToC + refs)
+%
+%  TEMPLATE NOTES (delete after substituting):
+%    {{SERIESLABEL}} -> the running series name, e.g. "AFNI Internals"
+%    {{LANGUAGE}}    -> the listings language AND the Concept-box label,
+%                       e.g. C, C++, Python, Matlab, R, bash.
+%    For TypeScript/GLSL (niivue) or any language `listings` lacks, replace
+%    the `language={{LANGUAGE}}` line with a custom \lstdefinelanguage block
+%    and VERIFY it compiles before writing a volume.
+% =====================================================================
+\documentclass[11pt,openany]{report}
+
+% ---------- page geometry ----------
+\usepackage[a4paper,top=1.05in,bottom=1.1in,left=1.15in,right=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ---------- color: a clean, modern "slate + indigo" design system ----------
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{1F2933}        % near-black body text
+\definecolor{slate}{HTML}{334155}      % headings
+\definecolor{indigo}{HTML}{4F46E5}     % primary accent
+\definecolor{indigodark}{HTML}{3730A3}
+\definecolor{teal}{HTML}{0F766E}       % secondary accent
+\definecolor{amber}{HTML}{B45309}      % warnings
+\definecolor{rose}{HTML}{9F1239}       % gotchas
+\definecolor{paperbg}{HTML}{FFFFFF}
+\definecolor{codebg}{HTML}{F6F7F9}     % code background
+\definecolor{codeframe}{HTML}{E2E8F0}
+\definecolor{linenum}{HTML}{94A3B8}
+\definecolor{kw}{HTML}{7C3AED}         % keywords
+\definecolor{kwb}{HTML}{2563EB}        % secondary keywords / types
+\definecolor{cmt}{HTML}{6B7280}        % comments
+\definecolor{str}{HTML}{047857}        % strings
+\definecolor{num}{HTML}{B45309}        % numbers
+\definecolor{soft}{HTML}{64748B}       % muted text
+
+% ---------- typography for headings ----------
+\usepackage{sectsty}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\allsectionsfont{\color{slate}}
+
+% ---------- misc ----------
+\usepackage{enumitem}
+\setlist{leftmargin=1.4em,topsep=3pt,itemsep=2pt}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{pifont}
+\usepackage{fancyhdr}
+\usepackage{emptypage}
+
+% ---------- hyperlinks ----------
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  colorlinks=true, linkcolor=indigodark, urlcolor=teal, citecolor=teal,
+  pdftitle={{{SERIESLABEL}}},
+  pdfauthor={A line-by-line guide},
+  bookmarksnumbered=true
+}
+
+% ---------- TikZ ----------
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc,fit,backgrounds,decorations.pathreplacing}
+
+% ---------- code listings ----------
+\usepackage{listings}
+\lstset{
+  language={{LANGUAGE}},
+  basicstyle=\ttfamily\small\color{ink},
+  keywordstyle=\color{kw}\bfseries,
+  keywordstyle=[2]\color{kwb},
+  commentstyle=\color{cmt}\itshape,
+  stringstyle=\color{str},
+  numberstyle=\ttfamily\footnotesize\color{linenum},
+  numbers=left,
+  numbersep=10pt,
+  stepnumber=1,
+  showstringspaces=false,
+  breaklines=true,
+  breakatwhitespace=false,
+  tabsize=2,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  rulecolor=\color{codeframe},
+  backgroundcolor=\color{codebg},
+  framesep=6pt,
+  xleftmargin=20pt,
+  aboveskip=10pt,
+  belowskip=8pt,
+  % Add series-specific type names here as a second keyword class, e.g.
+  % morekeywords=[2]{MRI,MATRIX,size_t,FILE,bool,nullptr},
+  morekeywords=[2]{size_t,ssize_t,FILE,bool,nullptr},
+  literate=%
+    {©}{{\textcopyright}}1
+    {→}{{$\rightarrow$}}1
+    {≥}{{$\ge$}}1
+    {≤}{{$\le$}}1
+}
+% inline code helper
+\newcommand{\code}[1]{\textcolor{indigodark}{\ttfamily #1}}
+\newcommand{\fn}[1]{\textcolor{teal}{\ttfamily #1}}
+
+% ---------- callout boxes ----------
+\usepackage[most]{tcolorbox}
+
+% language concept teaching box  (title label = the series language)
+\newtcolorbox{concept}[1][]{
+  enhanced, breakable, colback=indigo!4, colframe=indigo,
+  boxrule=0.6pt, left=10pt, right=10pt, top=8pt, bottom=8pt,
+  fonttitle=\bfseries\color{white},
+  coltitle=white, colbacktitle=indigo,
+  attach boxed title to top left={yshift=-2mm,xshift=8pt},
+  boxed title style={rounded corners,boxrule=0pt},
+  title={{{LANGUAGE}} Concept: #1}
+}
+% neuroimaging jargon box
+\newtcolorbox{jargon}[1][]{
+  enhanced, breakable, colback=teal!5, colframe=teal,
+  boxrule=0.6pt, left=10pt, right=10pt, top=8pt, bottom=8pt,
+  coltitle=white, colbacktitle=teal, fonttitle=\bfseries,
+  attach boxed title to top left={yshift=-2mm,xshift=8pt},
+  boxed title style={rounded corners,boxrule=0pt},
+  title={Jargon: #1}
+}
+% gotcha / warning
+\newtcolorbox{gotcha}{
+  enhanced, breakable, colback=rose!4, colframe=rose,
+  boxrule=0.6pt, left=10pt, right=10pt, top=8pt, bottom=8pt,
+  coltitle=white, colbacktitle=rose, fonttitle=\bfseries,
+  attach boxed title to top left={yshift=-2mm,xshift=8pt},
+  boxed title style={rounded corners,boxrule=0pt},
+  title={\ding{53}\, Gotcha}
+}
+% try-it / exercise
+\newtcolorbox{tryit}{
+  enhanced, breakable, colback=amber!5, colframe=amber,
+  boxrule=0.6pt, left=10pt, right=10pt, top=8pt, bottom=8pt,
+  coltitle=white, colbacktitle=amber, fonttitle=\bfseries,
+  attach boxed title to top left={yshift=-2mm,xshift=8pt},
+  boxed title style={rounded corners,boxrule=0pt},
+  title={\ding{43}\, Try it yourself}
+}
+% plain takeaway
+\newtcolorbox{takeaway}{
+  enhanced, breakable, colback=slate!4, colframe=slate!60,
+  boxrule=0.6pt, left=10pt, right=10pt, top=8pt, bottom=8pt,
+  coltitle=white, colbacktitle=slate, fonttitle=\bfseries,
+  attach boxed title to top left={yshift=-2mm,xshift=8pt},
+  boxed title style={rounded corners,boxrule=0pt},
+  title={Key idea}
+}
+
+% ---------- chapter title styling ----------
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily\huge\bfseries\color{slate}}
+  {\color{indigo}\sffamily\Large CHAPTER \thechapter}{8pt}
+  {\Huge}
+\titlespacing*{\chapter}{0pt}{10pt}{24pt}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{indigodark}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{slate}}{\thesubsection}{0.6em}{}
+
+% ---------- headers / footers ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\providecommand{\serieslabel}{{{SERIESLABEL}}}
+\providecommand{\vollabel}{Vol.~1}
+\fancyhead[L]{\sffamily\footnotesize\color{soft}\serieslabel · \vollabel}
+\fancyhead[R]{\sffamily\footnotesize\color{soft}\nouppercase{\leftmark}}
+\fancyfoot[C]{\sffamily\small\color{soft}\thepage}
+
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\linespread{1.06}
+\emergencystretch=3em   % absorb long unbreakable inline code paths gracefully
+
+% =====================================================================

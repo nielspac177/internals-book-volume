@@ -1,0 +1,20 @@
+{
+  "name": "neuroimaging-internals",
+  "owner": {
+    "name": "Niels Pacheco",
+    "email": "nielspacheco1997@gmail.com"
+  },
+  "metadata": {
+    "description": "A marketplace for the Neuroimaging Internals book-writing tools.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "internals-book-volume",
+      "source": "./plugins/internals-book-volume",
+      "description": "Write or scaffold one volume of a line-by-line neuroimaging-codebase teaching book (a ~30-40pp A4 LaTeX PDF), quoting every listing verbatim from a local git clone at real file:line numbers, and teaching the underlying language from scratch. Bundles the skill plus an /internals-book-volume slash command.",
+      "version": "0.1.0",
+      "category": "documentation"
+    }
+  ]
+}

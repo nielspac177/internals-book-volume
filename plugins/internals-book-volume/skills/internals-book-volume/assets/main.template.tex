@@ -1,0 +1,63 @@
+% {{SERIESLABEL}} — Volume {{VOLNUM}}: {{VOLTITLE_ONELINE}}
+% Build: pdflatex main.tex && pdflatex main.tex
+%
+% TEMPLATE PLACEHOLDERS (substitute, then delete this note):
+%   {{SERIESLABEL}}        running series name, e.g. "AFNI Internals"
+%   {{VOLNUM}}             volume number, e.g. 18
+%   {{VOLTITLE_ONELINE}}   title on one line (comment + pdf), e.g. "Clustering & ROIs"
+%   {{VOLTITLE_LINE1}}     big cover title, line 1 (use \\ to break onto line 2)
+%   {{VOLTITLE_LINE2}}     big cover title, line 2
+%   {{VOLSUBTITLE}}        smaller subtitle under the big title (the exemplar/scope)
+%   {{HOOK}}               2-3 line italic hook tying back to the previous volume
+%   {{COVERS}}             one paragraph: the dotted "what this volume covers" list
+%   {{SOURCENOTE}}         the verbatim-source footnote naming the real files studied
+%   {{INPUTS}}             the \input{chapters/NN_name} lines, one per chapter
+% =====================================================================
+\input{../common/preamble.tex}
+\renewcommand{\vollabel}{Vol.~{{VOLNUM}}}
+
+\begin{document}
+\color{ink}
+
+% ----------------------------- TITLE PAGE -----------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[indigo] (current page.north west) rectangle ([yshift=-3.2cm]current page.north east);
+  \fill[indigodark] ([yshift=-3.2cm]current page.north west) rectangle ([yshift=-3.55cm]current page.north east);
+\end{tikzpicture}
+
+\vspace*{0.4cm}
+{\sffamily\bfseries\color{white}\Large \hspace*{0.2cm} A LINE-BY-LINE GUIDE TO A REAL SCIENTIFIC CODEBASE}
+
+\vspace{4.2cm}
+{\sffamily\color{indigo}\Large A growing series · Volume {{VOLNUM}}}\\[6pt]
+{\sffamily\bfseries\color{slate}\fontsize{38}{42}\selectfont {{VOLTITLE_LINE1}}\\ {{VOLTITLE_LINE2}}}
+
+\vspace{10pt}
+{\sffamily\Large\color{ink} {{VOLSUBTITLE}}}
+
+\vspace{18pt}
+{\large\color{soft} {{HOOK}}}
+
+\vfill
+\begin{tcolorbox}[colback=codebg,colframe=codeframe,boxrule=0.6pt,left=12pt,right=12pt]
+{\sffamily\bfseries\color{slate} What this volume covers}\\[4pt]
+\small
+{{COVERS}}
+\end{tcolorbox}
+
+\vspace{6pt}
+{\footnotesize\color{soft} {{SOURCENOTE}}}
+\end{titlepage}
+
+% ----------------------------- TOC -----------------------------
+\microtypesetup{protrusion=false}
+{\hypersetup{linkcolor=slate}
+\tableofcontents}
+\microtypesetup{protrusion=true}
+
+% ----------------------------- CHAPTERS -----------------------------
+{{INPUTS}}
+
+\end{document}

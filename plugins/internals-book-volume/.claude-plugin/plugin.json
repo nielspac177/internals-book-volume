@@ -1,0 +1,10 @@
+{
+  "name": "internals-book-volume",
+  "description": "Write or scaffold one ~30-40pp LaTeX volume of a line-by-line neuroimaging-codebase teaching book (FreeSurfer, FSL, SPM, AFNI, ITK, ANTs, niivue, and more), quoting every listing verbatim from a local clone at real file:line numbers.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Niels Pacheco",
+    "email": "nielspacheco1997@gmail.com"
+  },
+  "keywords": ["neuroimaging", "latex", "teaching", "freesurfer", "fsl", "afni", "code-walkthrough"]
+}
