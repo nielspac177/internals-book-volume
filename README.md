@@ -46,6 +46,50 @@ cp -R /tmp/nbi/plugins/internals-book-volume/skills/internals-book-volume \
       ~/.claude/skills/internals-book-volume
 ```
 
+## As an MCP server
+
+MCP has no "skill" primitive, so the skill can't *be* an MCP skill. Instead, the bundled
+server at `plugins/internals-book-volume/mcp/server.py` exposes the same content through
+MCP primitives, for use from any MCP client (Claude Desktop, IDEs, etc.):
+
+- a **prompt** `internals_book_volume` (optional `series` argument) that injects the full
+  workflow, and
+- five **resources** — `internals://preamble`, `internals://main-template`,
+  `internals://conventions`, `internals://latex-pitfalls`, `internals://skill` — serving
+  the template and reference files verbatim.
+
+It runs via [`uv`](https://docs.astral.sh/uv/) with inline (PEP 723) dependencies, so no
+manual install is needed. Self-check:
+
+```bash
+uv run --script plugins/internals-book-volume/mcp/server.py --selfcheck
+```
+
+**Register in Claude Code** (user scope, absolute path):
+
+```bash
+claude mcp add internals-book-volume -s user -- \
+  uv run --script /abs/path/to/plugins/internals-book-volume/mcp/server.py
+```
+
+**Or project scope** — open this repo as your project and Claude Code picks up the
+included `.mcp.json` automatically.
+
+**Claude Desktop** — add to `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "internals-book-volume": {
+      "command": "uv",
+      "args": ["run", "--script", "/abs/path/to/plugins/internals-book-volume/mcp/server.py"]
+    }
+  }
+}
+```
+
+Requires `uv` on PATH.
+
 ## Requirements
 
 - A LaTeX toolchain (`pdflatex`) with the `tcolorbox`, `tikz`, `listings`, `fancyhdr`,

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "internals-book-volume": {
+      "command": "uv",
+      "args": ["run", "--script", "plugins/internals-book-volume/mcp/server.py"]
+    }
+  }
+}
